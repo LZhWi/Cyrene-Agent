@@ -6303,6 +6303,17 @@ app.whenReady().then(async () => {
   if (generalSettings.sidebarVisible) createSidebarWindow();
   if (generalSettings.tasksVisible) createTasksWindow();
   createTray();
+  // 启动期间会自动打开聊天窗口，之后的重复启动复用已有窗口和会话。
+  app.on("second-instance", () => {
+    if (desktopShutdownPromise) return;
+    const pet = windowManager.getMainWindow();
+    if (pet && loadGeneralSettings().petVisible) {
+      if (pet.isMinimized()) pet.restore();
+      pet.showInactive();
+    }
+    if (chatWindow?.isMinimized()) chatWindow.restore();
+    createChatWindow();
+  });
   // 权限模块初始化：必须在 createWindow 之后但任意工具调用之前
   initPermissionFromDisk();
   registerPermissionIpc();

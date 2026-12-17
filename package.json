@@ -3,7 +3,7 @@
   "productName": "Cyrene-Agent-Local",
   "version": "0.3.0",
   "description": "Live2D desktop pet — Cyrene",
-  "main": "dist/main/main/index.js",
+  "main": "dist/main/main/bootstrap.js",
   "scripts": {
     "build:main": "tsc -p tsconfig.main.json",
     "build:preload": "tsc -p tsconfig.preload.json",
